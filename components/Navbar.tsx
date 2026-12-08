@@ -1,80 +1,59 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../constants';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
-
   return (
-    <nav className="sticky top-0 z-50 w-full bg-slate-900/95 backdrop-blur border-b border-slate-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <NavLink to="/" className="font-bold text-xl tracking-tight flex items-center gap-2">
-              <span className="text-purple-500">Guilherme</span>
-              <span>Araújo</span>
-            </NavLink>
-          </div>
-          
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
-                      isActive
-                        ? 'text-purple-400 bg-slate-800'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-          
-          <div className="-mr-2 flex md:hidden">
-            <button
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none"
-            >
-              <span className="sr-only">Open main menu</span>
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </div>
+    <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-ink/10">
+      {/* HashRouter owns the URL hash, so the skip link moves focus itself instead of navigating */}
+      <a
+        href="#conteudo"
+        onClick={e => { e.preventDefault(); document.getElementById('conteudo')?.focus(); }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 btn btn-solid">
+        Pular para o conteúdo
+      </a>
+      <nav className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between" aria-label="Principal">
+        <Link to="/" className="text-lg tracking-display font-medium" onClick={() => setIsOpen(false)}>
+          Guilherme Araújo
+        </Link>
 
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden bg-slate-900 border-b border-slate-800">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                onClick={() => setIsOpen(false)}
-                className={({ isActive }) =>
-                  `block px-3 py-2 rounded-md text-base font-medium ${
-                    isActive
-                      ? 'text-purple-400 bg-slate-800'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800'
-                  }`
-                }
-              >
+        <ul className="hidden md:flex items-center gap-8">
+          {NAV_ITEMS.map(item => (
+            <li key={item.path}>
+              <NavLink to={item.path} className="draw py-2">
                 {item.label}
               </NavLink>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(o => !o)}
+          aria-expanded={isOpen}
+          aria-controls="menu-celular"
+          className="md:hidden -mr-2 h-11 w-11 inline-flex items-center justify-center rounded-[10px]"
+        >
+          <span className="sr-only">{isOpen ? 'Fechar menu' : 'Abrir menu'}</span>
+          {isOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+        </button>
+      </nav>
+
+      {isOpen && (
+        <ul id="menu-celular" className="md:hidden border-t border-ink/10 px-6 py-3">
+          {NAV_ITEMS.map(item => (
+            <li key={item.path}>
+              <NavLink to={item.path} onClick={() => setIsOpen(false)} className="block py-3 text-lg">
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       )}
-    </nav>
+    </header>
   );
 };
 
