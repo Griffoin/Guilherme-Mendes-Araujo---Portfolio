@@ -1,51 +1,38 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Section } from '../components/UIComponents';
-import { Mail, Linkedin, MapPin, Github } from 'lucide-react';
 import { PROFILE } from '../constants';
 
-const Contact: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-slate-950 pt-10">
-      <Section>
-        <div className="max-w-2xl mx-auto bg-slate-900 p-8 md:p-12 rounded-2xl border border-slate-800 shadow-sm text-center">
-          <h1 className="text-3xl font-bold text-white mb-6">Vamos Conversar?</h1>
-          <p className="text-lg text-slate-400 mb-10">
-            Estou disponível para novos desafios em liderança de TI e gestão de operações.
-          </p>
+const CHANNELS = [
+  { label: 'E-mail', value: PROFILE.email, href: `mailto:${PROFILE.email}`, external: false },
+  { label: 'LinkedIn', value: 'linkedin.com/in/araujomguilherme', href: PROFILE.linkedin, external: true },
+  { label: 'GitHub', value: 'github.com/Griffoin', href: PROFILE.github, external: true },
+];
 
-          <div className="space-y-6">
-             <a href={`mailto:${PROFILE.email}`} className="flex items-center justify-center gap-3 text-slate-300 hover:text-purple-400 transition-colors p-4 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-700">
-                <div className="w-10 h-10 bg-purple-900/30 rounded-full flex items-center justify-center text-purple-400">
-                   <Mail size={20} />
-                </div>
-                <span className="text-lg font-medium">{PROFILE.email}</span>
-             </a>
-
-             <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 text-slate-300 hover:text-purple-400 transition-colors p-4 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-700">
-                <div className="w-10 h-10 bg-purple-900/30 rounded-full flex items-center justify-center text-purple-400">
-                   <Linkedin size={20} />
-                </div>
-                <span className="text-lg font-medium">LinkedIn Profile</span>
-             </a>
-
-             {PROFILE.github && (
-              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 text-slate-300 hover:text-purple-400 transition-colors p-4 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-700">
-                  <div className="w-10 h-10 bg-purple-900/30 rounded-full flex items-center justify-center text-purple-400">
-                    <Github size={20} />
-                  </div>
-                  <span className="text-lg font-medium">GitHub Profile</span>
-              </a>
-             )}
-
-             <div className="flex items-center justify-center gap-3 text-slate-500 p-4">
-                <MapPin size={20} />
-                <span>{PROFILE.location}</span>
-             </div>
-          </div>
-        </div>
-      </Section>
+const Contact: React.FC = () => (
+  <Section>
+    <div className="max-w-3xl mb-14" data-enter>
+      <h1 className="text-5xl md:text-6xl tracking-hero">Contato</h1>
+      <p className="mt-6 text-xl leading-relaxed text-muted">
+        Busco posições de liderança em infraestrutura e operações de TI. Moro em São Paulo.
+      </p>
     </div>
-  );
-};
+    <ul>
+      {CHANNELS.map(c => (
+        <li key={c.label} className="border-t border-ink/20 last:border-b">
+          <a
+            href={c.href}
+            {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="lift group grid grid-cols-[6rem_1fr_auto] md:grid-cols-[10rem_1fr_auto] items-center gap-6 py-7 px-3 -mx-3 rounded-[10px]"
+          >
+            <span className="text-muted">{c.label}</span>
+            <span className="text-lg md:text-2xl tracking-display break-all"><span className="draw">{c.value}</span></span>
+            <ArrowUpRight aria-hidden size={22} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+);
 
 export default Contact;

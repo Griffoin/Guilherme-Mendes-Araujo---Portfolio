@@ -3,6 +3,48 @@ import { Project } from './types';
 
 export const casesData: Project[] = [
   {
+    id: "8",
+    slug: "visitas-improdutivas-restaurantes",
+    title: "Menos visitas improdutivas em 32 restaurantes",
+    category: "Suporte de campo",
+    role: "Gestão do atendimento dedicado",
+    shortDescription: "Atendimento dedicado a 32 restaurantes, com um MikroTik em cada unidade. A reincidência de visitas improdutivas caiu 60%.",
+    context: "Atendimento dedicado a 32 restaurantes, cada um com um ativo MikroTik na rede.",
+    problem: "O técnico chegava ao restaurante e não tinha liberação para entrar. A visita se perdia e precisava ser refeita, e o caso se repetia.",
+    solution: "Confirmar a liberação com a unidade antes de o técnico sair e cobrar o agendamento de cada visita.",
+    strategic: {
+      decision: "Nenhum técnico sai para um restaurante sem a liberação confirmada pela unidade.",
+    },
+    results: [
+      "A confirmação da liberação antes da saída foi a medida de maior impacto.",
+      "A cobrança de agendamento completou o processo.",
+    ],
+    metrics: [
+      { label: "Visitas improdutivas reincidentes", value: "-60%", description: "Queda medida no sistema de chamados da operação." },
+    ],
+    techStack: ["MikroTik"],
+  },
+  {
+    id: "9",
+    slug: "backlog-suporte-full",
+    title: "Backlog 30% menor no suporte full",
+    category: "Gestão de backlog",
+    role: "Responsável pelo suporte full",
+    timeline: "1 mês",
+    shortDescription: "Assumi um suporte full com backlog alto por falta de processo. Com a estruturação dos chamados e do escalonamento, o backlog caiu 30%.",
+    context: "Suporte full com backlog muito alto, causado pela falta de processo. Também respondia pelo RMR de dois clientes corporativos: levantamento dos números, criação dos documentos e apresentação na reunião.",
+    problem: "Chamados sem estrutura e sem caminho claro de escalonamento se acumulavam no backlog.",
+    solution: "Estruturação dos chamados e do escalonamento.",
+    results: [
+      "Backlog reduzido em 30%.",
+      "Relatórios mensais (RMR) entregues com números levantados pela própria operação.",
+    ],
+    metrics: [
+      { label: "Backlog", value: "-30%", description: "Queda medida no sistema de chamados da operação." },
+    ],
+    techStack: [],
+  },
+  {
     id: "1",
     slug: "reestruturacao-suporte",
     title: "Reestruturação Estratégica de Suporte Dedicado",
@@ -56,7 +98,7 @@ export const casesData: Project[] = [
       tradeoff: "Investimento inicial em licenças e tempo de configuração em troca de visibilidade total e prevenção de paradas críticas futuras."
     },
     shortDescription: "Projeto piloto para validar a transição de suporte reativo para proativo utilizando ferramentas de RMM em ambiente de varejo.",
-    fullDescription: "Condução de um projeto piloto de 30 dias para avaliar a ferramenta de monitoramento e gerenciamento remoto (RMM) Maxxspy no ambiente do cliente \"Mania de Churrasco\".",
+    fullDescription: "Condução de um projeto piloto de 30 dias para avaliar a ferramenta de monitoramento e gerenciamento remoto (RMM) Maxxspy em uma rede de varejo.",
     context: "O cliente operava em modelo reativo, descobrindo falhas apenas quando a operação da loja já estava parada.",
     problem: "Falta de visibilidade sobre a saúde dos ativos (PDVs), riscos de segurança invisíveis (patches pendentes) e softwares não autorizados.",
     solution: "Implantação do Maxxspy em lojas piloto para coleta de dados, análise de vulnerabilidades e construção de Business Case para rollout.",
@@ -137,9 +179,9 @@ export const casesData: Project[] = [
       tradeoff: "Desviar foco do Supervisor para operação 'mão na massa' temporariamente para estancar a sangria de credibilidade com o cliente."
     },
     timeline: "Contínuo",
-    shortDescription: "Resolução de falhas de rede complexas e coordenação de múltiplos fornecedores em lojas de alto faturamento (Prime).",
-    fullDescription: "Atuação direta na investigação e resolução de problemas técnicos complexos e recorrentes que impactavam a operação de lojas-chave, como Prime Eldorado e Prime Mais.",
-    context: "Lojas \"Flagship\" sofriam com instabilidades intermitentes que o suporte N1/N2 não conseguia diagnosticar, gerando atrito com o cliente.",
+    shortDescription: "Resolução de falhas de rede complexas e coordenação de múltiplos fornecedores em lojas de alto faturamento.",
+    fullDescription: "Atuação direta na investigação e resolução de problemas técnicos complexos e recorrentes que impactavam a operação de lojas-chave de alto faturamento.",
+    context: "Lojas de alto faturamento sofriam com instabilidades intermitentes que o suporte N1/N2 não conseguia diagnosticar, gerando atrito com o cliente.",
     problem: "Falhas mascaradas (ex: infraestrutura física ruim parecendo erro de software) e \"jogo de empurra\" entre fornecedores de Link e Software.",
     solution: "Atuação in-loco para RCA (Causa Raiz), assumindo a coordenação técnica dos fornecedores terceiros e validando infraestrutura física.",
     execution: "Deslocamento para a unidade e isolamento do problema (segmentação da rede).\nTestes de estresse no link principal e failover.\nConvocação de técnicos das operadoras e fornecedores de software para validação conjunta.\nReestruturação do cabeamento e configuração de redundância no Mikrotik.",
@@ -155,7 +197,7 @@ export const casesData: Project[] = [
       "Comunicação Executiva"
     ],
     results: [
-      "Resolução de falha crônica de failover na loja Prime Mais",
+      "Resolução de falha crônica de failover em uma loja de alto faturamento",
       "Diagnóstico de problemas de infraestrutura física mascarados",
       "Implementação de validação fotográfica de serviços"
     ],

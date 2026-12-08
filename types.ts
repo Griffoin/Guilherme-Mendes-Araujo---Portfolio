@@ -17,23 +17,23 @@ export interface Project {
   title: string;
   category: string;
   shortDescription: string;
-  fullDescription: string;
+  fullDescription?: string;
   role: string;
-  timeline: string;
+  timeline?: string;
   
   // Strategic Layer (New)
-  strategic: StrategicContext;
+  strategic?: Partial<StrategicContext>;
 
   // Technical Layer Structure
   context: string;
   problem: string;
-  solution: string; // Decisão Técnica
-  execution: string; // Execução (Alto Nível)
+  solution?: string; // Decisão Técnica
+  execution?: string; // Execução (Alto Nível)
   
-  competencies: string[];
+  competencies?: string[];
   results: string[]; // Texto descritivo dos resultados
   metrics: ProjectMetric[]; // Cards de métricas destacadas
-  lessonsLearned: string[];
+  lessonsLearned?: string[];
   techStack: string[];
 }
 

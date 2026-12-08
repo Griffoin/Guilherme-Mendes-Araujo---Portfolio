@@ -1,92 +1,76 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <!-- SEO & Identity -->
-    <title>Guilherme Araújo | Operações de TI & Liderança</title>
-    <meta name="description" content="Portfólio de Guilherme Mendes Araújo: Supervisor de TI especializado em operações críticas, liderança técnica e transformação de processos.">
+    <title>Guilherme Araújo | Supervisor de TI, operações e infraestrutura</title>
+    <meta name="description" content="Guilherme Mendes Araújo, supervisor de TI em São Paulo: mais de 10 anos em infraestrutura, redes e gestão de equipes de suporte. Cases com resultado medido.">
     <meta name="author" content="Guilherme Mendes Araújo">
-    
-    <!-- Open Graph / Social Sharing (LinkedIn/WhatsApp) -->
+    <meta name="theme-color" content="#edccbe">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Guilherme Araújo | Gestão de TI e Infraestrutura">
-    <meta property="og:description" content="Liderança técnica em ambientes críticos. Transformando operações reativas em modelos proativos e eficientes.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop">
-    
-    <!-- Favicon (Laptop Emoji) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <meta property="og:title" content="Guilherme Araújo | Supervisor de TI">
+    <meta property="og:description" content="Mais de 10 anos em infraestrutura, redes e gestão de equipes de suporte. Cases com resultado medido.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23351a2b%22/><text x=%2232%22 y=%2242%22 font-family=%22Arial,sans-serif%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%23edccbe%22>GA</text></svg>">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <!-- shortcut: Tailwind via CDN (as before); move to the PostCSS build if the console warning or load time matters -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
+      // Palette "blush-aubergine" and type "Work Sans", dealt by tasteskill for a service page.
       tailwind.config = {
-        darkMode: 'class',
         theme: {
           extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-            },
+            fontFamily: { sans: ['"Work Sans"', 'system-ui', 'sans-serif'] },
             colors: {
-              primary: {
-                50: '#faf5ff',
-                100: '#f3e8ff',
-                200: '#e9d5ff',
-                300: '#d8b4fe',
-                400: '#c084fc',
-                500: '#a855f7',
-                600: '#9333ea',
-                700: '#7e22ce',
-                800: '#6b21a8',
-                900: '#581c87',
-                950: '#3b0764',
-              },
-              slate: {
-                850: '#1e293b', 
-                900: '#0f172a',
-                950: '#020617',
-              }
-            }
+              paper: '#edccbe',
+              surface: '#e8c2b2',
+              ink: '#351a2b',
+              muted: '#6c4857',
+              plum: { DEFAULT: '#351a2b', soft: '#402534', ink: '#edccbe', muted: '#b2938f' },
+            },
+            letterSpacing: { display: '-0.025em', hero: '-0.035em' },
           },
         },
       }
     </script>
     <style>
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: #020617; /* Slate 950 */
-        color: #f8fafc; /* Slate 50 */
-      }
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #0f172a; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #334155; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #475569; 
+      body { font-family: "Work Sans", system-ui, sans-serif; background: #edccbe; color: #351a2b; }
+      ::selection { background: #351a2b; color: #edccbe; }
+      :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+      /* buttons step on hover, press on click */
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px;
+             padding: 0 1.4rem; border-radius: 10px; font-weight: 500; transition: transform .18s ease, background-color .18s ease, color .18s ease; }
+      .btn:hover { transform: translateY(-1px); }
+      .btn:active { transform: translateY(1px) scale(.98); }
+      .btn-solid { background: #351a2b; color: #edccbe; }
+      .btn-solid:hover { background: #4a2a3d; }
+      .btn-line { box-shadow: inset 0 0 0 1.5px currentColor; }
+      .on-plum .btn-solid { background: #edccbe; color: #351a2b; }
+      .on-plum .btn-solid:hover { background: #f6ddd2; }
+
+      /* underline that draws */
+      .draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .25s ease; padding-bottom: 2px; }
+      .draw:hover, .draw[aria-current="page"], a:hover .draw { background-size: 100% 1.5px; }
+
+      /* linked rows lift 2px */
+      .lift { transition: transform .2s ease, background-color .2s ease; }
+      .lift:hover { transform: translateY(-2px); background-color: #e8c2b2; }
+
+      /* hero enters once on load */
+      @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      [data-enter] > * { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
+      [data-enter] > *:nth-child(2) { animation-delay: .08s; }
+      [data-enter] > *:nth-child(3) { animation-delay: .16s; }
+      [data-enter] > *:nth-child(4) { animation-delay: .24s; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
       }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "vite": "https://esm.sh/vite@^7.3.1",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
-  }
-}
-</script>
-</head>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
