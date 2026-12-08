@@ -15,7 +15,8 @@ export const Section: React.FC<{ children: React.ReactNode; className?: string; 
 
 // The one list style for cases: a ruled row with the measured result first.
 export const CaseRow: React.FC<{ project: Project }> = ({ project }) => {
-  const lead = measuredMetrics(project.metrics)[0];
+  // Only a change in % leads the row; counts like "170 patches" need their sentence to make sense.
+  const lead = measuredMetrics(project.metrics).find(m => m.value.includes('%'));
   return (
     <li className="border-t border-ink/20 last:border-b">
       <Link
